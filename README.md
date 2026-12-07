@@ -68,6 +68,12 @@ labelled clothing photos: searching "shoes" put 26 shoes in the top 30 (there we
 "shorts" 23 of 30, "skirt" 12 of 30 (12 in total). I could not test the exact model file PixelPhrase downloads, because
 that site is blocked where I work. Not tested on a real Windows PC.
 
+Screenshots
+
+<img width="1920" height="1051" alt="pp5" src="https://github.com/user-attachments/assets/c83bd33a-72c3-4cf4-8af8-78afdcb28a72" />
+
+<img width="1153" height="367" alt="pp6" src="https://github.com/user-attachments/assets/ff1f8ffb-6cb6-4a8b-8a52-f3db47711eff" />
+
 ## Tests
 
     pip install -r requirements-dev.txt
