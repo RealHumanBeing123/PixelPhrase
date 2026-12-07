@@ -9,7 +9,7 @@ from PySide6.QtWidgets import (QApplication, QCheckBox, QComboBox, QDialog, QDoc
                                QLineEdit, QListWidget, QListWidgetItem, QMainWindow, QMenu, QMessageBox, QProgressBar,
                                QPushButton, QSlider, QSplitter, QStackedWidget, QVBoxLayout, QWidget)
 
-from . import __version__, download, paths
+from . import __version__, download, paths, theme
 from .library import IMAGE_EXTS, Library, load_image
 from .model import load_backend
 
@@ -317,6 +317,7 @@ class MainWindow(QMainWindow):
         sb.addPermanentWidget(self.bar)
         sb.addPermanentWidget(self.stop)
 
+        theme.add_menu(self, self.settings)
         m = self.menuBar().addMenu("&Help")
         a = QAction("Set up model…", self)
         a.triggered.connect(lambda: self.ensure_model(force=True))
@@ -606,6 +607,7 @@ class MainWindow(QMainWindow):
 def run():
     app = QApplication(sys.argv)
     app.setApplicationName("PixelPhrase")
+    theme.init(QSettings(ORG, ORG))
     w = MainWindow()
     w.show()
     return app.exec()

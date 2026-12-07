@@ -16,6 +16,10 @@ Your pictures are never uploaded anywhere. After the one-time model download it 
 - You can search while it is still reading a big folder.
 - Reads JPG, PNG, GIF, BMP, WebP and TIFF. iPhone .heic photos work if you also install `pillow-heif`.
 
+## Dark mode
+
+Open **View > Theme** and choose *Same as Windows* (default), *Light* or *Dark*. PixelPhrase remembers your choice and, with *Same as Windows*, switches by itself when Windows changes between light and dark.
+
 ## How to run it (Windows)
 
 1. You do not need to install the right Python yourself. If your computer has Python 3.11 to 3.14, it is used. If you only

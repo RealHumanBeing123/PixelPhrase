@@ -232,3 +232,21 @@ def test_file_name_words_boost(tmp_path):
     boosted = dict(lib.search(be.embed_text("red"), be.model_id, top_k=10, words=["red"]))
     k = next(p for p in plain if os.path.basename(p).startswith("red"))
     assert boosted[k] > plain[k]
+
+
+def test_theme_switches_between_light_and_dark(tmp_path):
+    import os
+    os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+    from PySide6.QtWidgets import QApplication
+    from PySide6.QtGui import QPalette
+    from pixelphrase import theme
+    app = QApplication.instance() or QApplication([])
+    seen = []
+    theme.bus.changed.connect(seen.append)
+    theme.apply("light")
+    light_bg = app.palette().color(QPalette.Window).lightness()
+    theme.apply("dark")
+    assert theme.is_dark() and app.palette().color(QPalette.Window).lightness() < 80 < light_bg
+    theme.apply("light")
+    assert not theme.is_dark() and True in seen and False in seen
+    theme.apply("nonsense")           # unknown values fall back to 'system', never crash
